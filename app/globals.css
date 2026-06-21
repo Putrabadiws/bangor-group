@@ -1,0 +1,320 @@
+/* Hanya pindai app + components — mengurangi utilitas yang tidak terpakai & memperkecil layout.css (parse CSS lebih cepat). */
+@import "tailwindcss" source(none);
+@source "./**/*.{ts,tsx}";
+@source "../components/**/*.{ts,tsx}";
+
+@import "../design-system/tokens/colors.css";
+
+@theme inline {
+  --color-primary-50: #f4f8e9;
+  --color-primary-300: #c5d99a;
+  --color-primary-500: #96c93d;
+  --color-primary-600: #82b034;
+  --color-primary-700: #6b8f2b;
+
+  --color-secondary-900: #0e0e0e;
+  --color-secondary-700: #181818;
+  --color-secondary-500:rgb(51, 51, 51);
+  --color-secondary-400:rgb(172, 172, 172);
+  --color-secondary-300: #6b6b6b;
+
+  --color-neutral-light-200: #e4e3e3;
+  --color-neutral-light-300:rgb(204, 204, 204);
+
+  --color-outlet-page-bg: #f5f5f5;
+}
+
+/* ===== HELVETICA NEUE - minimal critical variants ===== */
+@font-face {
+  font-family: "Helvetica Neue";
+  src:
+    url("/fonts/helvetica-neue/HelveticaNeueRoman.woff2") format("woff2"),
+    url("/fonts/helvetica-neue/HelveticaNeueRoman.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Helvetica Neue";
+  src:
+    url("/fonts/helvetica-neue/HelveticaNeueBold.woff2") format("woff2"),
+    url("/fonts/helvetica-neue/HelveticaNeueBold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== FUTURA PT CONDENSED - minimal critical variants ===== */
+@font-face {
+  font-family: "Futura PT";
+  src:
+    url("/fonts/futura/futura-pt-cond-book.woff2") format("woff2"),
+    url("/fonts/futura/futura-pt-cond-book.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Futura PT";
+  src:
+    url("/fonts/futura/futura-pt-cond-bold.woff2") format("woff2"),
+    url("/fonts/futura/futura-pt-cond-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Futura PT";
+  src:
+    url("/fonts/futura/futura-pt-cond-heavy.woff2") format("woff2"),
+    url("/fonts/futura/futura-pt-cond-heavy.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Body/nav/paragraph: Helvetica Neue (seperti burgerbangorindonesia.com) */
+  --font-sans: "Helvetica Neue", "Helvetica", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-navbar: "Helvetica Neue", "Helvetica", Arial, ui-sans-serif, system-ui, sans-serif;
+
+  /* Heading/display: Futura PT Condensed */
+  --font-heading: "Futura PT", "Futura", ui-sans-serif, system-ui, sans-serif;
+  --font-futura: "Futura PT", "Futura", ui-sans-serif, system-ui, sans-serif;
+
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+
+  --font-body: var(--font-sans);
+  --font-button: var(--font-sans);
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Utility: font Futura untuk heading/display (style Burger Bangor) */
+.font-futura {
+  font-family: var(--font-futura);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Typography tokens — halaman outlet & konten body */
+.text-b1 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.text-b2 {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.text-b3 {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.43;
+  font-weight: 400;
+}
+
+.text-h5-m {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.text-h5 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .md\:text-h5 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:text-h5 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+}
+
+/* Imported styles from the provided Next project (basic reset + utility tweaks) */
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/*
+ * Paragraf default: Roman (400) supaya tidak memaksa download Thin (300) di critical path.
+ * Teks yang sengaja tipis tetap pakai utilitas Tailwind `font-light` (300).
+ */
+p {
+  text-align: justify;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+/* Achievement card: teks rata kiri */
+.AchievementDescription {
+  text-align: left !important;
+  word-spacing: normal;
+}
+
+/* ValueText: teks rata tengah */
+.ValueText {
+  text-align: center !important;
+}
+
+/* VISI, MISI, History: teks rata kiri */
+.BodyText {
+  text-align: left !important;
+}
+
+/* Simple container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Site horizontal padding: 80px desktop, 16px on small screens */
+.site-padding {
+  padding-inline: 80px;
+}
+
+@media (max-width: 640px) {
+  .site-padding {
+    padding-inline: 16px;
+  }
+}
+
+/* Design tokens — typography style Burger Bangor */
+:root {
+  --color-primary: #2563eb;
+  --color-accent: #06b6d4;
+  --color-muted: #6b7280;
+  --color-bg: #ffffff;
+  --color-surface: #f8fafc;
+  --color-text: #0f172a;
+
+  --fs-h1: clamp(2rem, 4.5vw, 3rem);
+  --fs-copy: 1rem;
+}
+
+/* Heading hero: Futura PT, bold, uppercase (Burger Bangor style) */
+.heading-hero {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.lead {
+  color: var(--color-muted);
+  font-size: 1.125rem;
+  max-width: 44rem;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.5rem;
+}
+
+.nav-link {
+  color: var(--color-muted);
+  transition: color 0.15s ease;
+}
+.nav-link:hover {
+  color: var(--color-text);
+}
+
+/* History image scrollbar - vertical scrollbar seperti referensi */
+.history-scroll::-webkit-scrollbar {
+  width: 14px;
+}
+.history-scroll::-webkit-scrollbar-track {
+  background: #262626;
+}
+.history-scroll::-webkit-scrollbar-thumb {
+  background: #737373;
+  border-radius: 7px;
+}
+.history-scroll::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+.history-scroll::-webkit-scrollbar-button:single-button:vertical:decrement {
+  height: 24px;
+  background: #262626 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath fill='%23a3a3a3' d='M4 2L1 5h6L4 2z'/%3E%3C/svg%3E") center no-repeat;
+  border: none;
+}
+.history-scroll::-webkit-scrollbar-button:single-button:vertical:increment {
+  height: 24px;
+  background: #262626 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath fill='%23a3a3a3' d='M4 6L1 3h6l-3 3z'/%3E%3C/svg%3E") center no-repeat;
+  border: none;
+}
+
+/* Footer — sama dengan body: Helvetica Neue + fallback (--font-sans) */
+footer.Footer {
+  color: white;
+  font-family: var(--font-sans);
+}
+footer.Footer a {
+  color: inherit;
+}
+footer.Footer a.footer-menu-link:hover {
+  color: #84cc16; /* lime-500 */
+}
