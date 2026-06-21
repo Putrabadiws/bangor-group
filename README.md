@@ -10,7 +10,7 @@
 
 ## Tentang Projek
 
-Website publik untuk Burger Bangor Indonesia — menampilkan menu, berita, lokasi outlet, peluang karier, dan informasi kemitraan. Dibangun sebagai frontend modern yang menarik konten dinamis dari layanan backend.
+Website korporat publik Bangor Group — menampilkan profil perusahaan, portofolio brand, berita, lokasi outlet, peluang karier, program community, serta informasi kemitraan & kolaborasi. Dibangun sebagai frontend Next.js (App Router) yang menarik konten dinamis dari layanan backend melalui route handler (BFF) bawaan.
 
 > Repository ini bersifat **showcase** — berisi sebagian kode sumber (subset) sebagai contoh, beserta logo dan lisensi. Kode sumber lengkap tidak disertakan.
 
@@ -26,12 +26,15 @@ Website publik untuk Burger Bangor Indonesia — menampilkan menu, berita, lokas
 
 ## Fitur Utama
 
-- Katalog menu & detail produk
-- Berita / artikel
-- Pencari lokasi outlet (store locator)
-- Halaman karier & kemitraan (franchise)
-- Formulir big-order & kontak
-- SEO (sitemap, robots, structured data)
+- Profil perusahaan — sejarah, visi-misi, nilai, & pencapaian
+- Portofolio brand grup
+- Berita & artikel — kategori, halaman detail, & structured data (JSON-LD)
+- Store locator outlet — pencarian outlet terdekat & filter lokasi
+- Karier — daftar lowongan, detail, & form lamaran (terintegrasi HR portal)
+- Program community — daftar & halaman detail kegiatan
+- Kemitraan / kolaborasi — form kontak kerja sama
+- Halaman kontak
+- SEO — sitemap & robots dinamis, structured data
 - Desain responsif (mobile & desktop)
 
 <div align="center">
